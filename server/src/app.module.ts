@@ -5,6 +5,9 @@ import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './auth/auth.module';
+import { NestModule, MiddlewareConsumer } from '@nestjs/common';
+import { CsrfModule } from './csrf/csrf.module';
+import { CsrfMiddleware } from './csrf/csrf.middleware';
 
 @Module({
   imports: [ConfigModule.forRoot({
@@ -12,9 +15,16 @@ import { AuthModule } from './auth/auth.module';
   }),
    PrismaModule,
    HealthModule,
-   AuthModule
+   AuthModule,
+   CsrfModule
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(CsrfMiddleware)
+      .forRoutes('*');
+  }
+}
