@@ -14,5 +14,10 @@
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
+  },
+  "allowScripts": {
+    "argon2@0.45.3": true,
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
   }
 }

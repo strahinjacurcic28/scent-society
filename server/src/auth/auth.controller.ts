@@ -6,6 +6,7 @@ import {
   Post,
   Res,
   UseGuards,
+  UnauthorizedException,
 } from '@nestjs/common';
 import type { Response, Request } from 'express';
 import { Req } from '@nestjs/common';
@@ -70,26 +71,77 @@ getCsrfToken(
   }
 
   @Post('login')
-  async login(
-    @Body() dto: LoginDto,
-    @Res({ passthrough: true }) response: Response,
-  ) {
-    const result = await this.authService.login(dto);
+async login(
+  @Body() dto: LoginDto,
+  @Req() request: Request,
+  @Res({ passthrough: true }) response: Response,
+) {
+  const result = await this.authService.login(
+    dto,
+    request.get('user-agent'),
+  );
 
-    response.cookie('access_token', result.accessToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite:
-        process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-      maxAge: 15 * 60 * 1000,
-      path: '/',
-    });
+  const isProduction = process.env.NODE_ENV === 'production';
 
-    return {
-      message: result.message,
-      user: result.user,
-    };
+  const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' as const : 'lax' as const,
+    path: '/',
+  };
+
+  response.cookie('access_token', result.accessToken, {
+    ...cookieOptions,
+    maxAge: 15 * 60 * 1000,
+  });
+
+  response.cookie('refresh_token', result.refreshToken, {
+    ...cookieOptions,
+    maxAge: 30 * 24 * 60 * 60 * 1000,
+  });
+
+  return {
+    message: result.message,
+    user: result.user,
+  };
+}
+
+@Post('refresh')
+async refresh(
+  @Req() request: Request,
+  @Res({ passthrough: true }) response: Response,
+) {
+  const refreshToken = request.cookies?.refresh_token;
+
+  if (typeof refreshToken !== 'string') {
+    throw new UnauthorizedException('Refresh token is missing.');
   }
+
+  const result = await this.authService.refresh(refreshToken);
+
+  const isProduction = process.env.NODE_ENV === 'production';
+
+  const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' as const : 'lax' as const,
+    path: '/',
+  };
+
+  response.cookie('access_token', result.accessToken, {
+    ...cookieOptions,
+    maxAge: 15 * 60 * 1000,
+  });
+
+  response.cookie('refresh_token', result.refreshToken, {
+    ...cookieOptions,
+    maxAge: 30 * 24 * 60 * 60 * 1000,
+  });
+
+  return {
+    message: 'Tokens refreshed successfully.',
+  };
+}
 
   @Get('me')
   @UseGuards(JwtAuthGuard)
@@ -98,17 +150,26 @@ getCsrfToken(
   }
 
   @Post('logout')
-  logout(@Res({ passthrough: true }) response: Response) {
-    response.clearCookie('access_token', {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite:
-        process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-      path: '/',
-    });
+async logout(
+  @Req() request: Request,
+  @Res({ passthrough: true }) response: Response,
+) {
+  await this.authService.logout(request.cookies?.refresh_token);
 
-    return {
-      message: 'Logged out successfully.',
-    };
-  }
+  const isProduction = process.env.NODE_ENV === 'production';
+
+  const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' as const : 'lax' as const,
+    path: '/',
+  };
+
+  response.clearCookie('access_token', cookieOptions);
+  response.clearCookie('refresh_token', cookieOptions);
+
+  return {
+    message: 'Logged out successfully.',
+  };
+}
 }
