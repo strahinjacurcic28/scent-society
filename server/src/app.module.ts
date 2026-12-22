@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { NestModule, MiddlewareConsumer } from '@nestjs/common';
 import { CsrfModule } from './csrf/csrf.module';
 import { CsrfMiddleware } from './csrf/csrf.middleware';
+import { CatalogueModule } from './catalogue/catalogue.module';
 
 @Module({
   imports: [ConfigModule.forRoot({
@@ -16,7 +17,8 @@ import { CsrfMiddleware } from './csrf/csrf.middleware';
    PrismaModule,
    HealthModule,
    AuthModule,
-   CsrfModule
+   CsrfModule,
+   CatalogueModule
   ],
   controllers: [AppController],
   providers: [AppService],
