@@ -252,8 +252,6 @@ export type UserWhereInput = {
   conversationsAsBuyer?: Prisma.ConversationListRelationFilter
   conversationsAsSeller?: Prisma.ConversationListRelationFilter
   messages?: Prisma.MessageListRelationFilter
-  purchases?: Prisma.TransactionListRelationFilter
-  sales?: Prisma.TransactionListRelationFilter
   reviewsWritten?: Prisma.ReviewListRelationFilter
   reviewsReceived?: Prisma.ReviewListRelationFilter
   suggestions?: Prisma.FragranceSuggestionListRelationFilter
@@ -283,8 +281,6 @@ export type UserOrderByWithRelationInput = {
   conversationsAsBuyer?: Prisma.ConversationOrderByRelationAggregateInput
   conversationsAsSeller?: Prisma.ConversationOrderByRelationAggregateInput
   messages?: Prisma.MessageOrderByRelationAggregateInput
-  purchases?: Prisma.TransactionOrderByRelationAggregateInput
-  sales?: Prisma.TransactionOrderByRelationAggregateInput
   reviewsWritten?: Prisma.ReviewOrderByRelationAggregateInput
   reviewsReceived?: Prisma.ReviewOrderByRelationAggregateInput
   suggestions?: Prisma.FragranceSuggestionOrderByRelationAggregateInput
@@ -317,8 +313,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   conversationsAsBuyer?: Prisma.ConversationListRelationFilter
   conversationsAsSeller?: Prisma.ConversationListRelationFilter
   messages?: Prisma.MessageListRelationFilter
-  purchases?: Prisma.TransactionListRelationFilter
-  sales?: Prisma.TransactionListRelationFilter
   reviewsWritten?: Prisma.ReviewListRelationFilter
   reviewsReceived?: Prisma.ReviewListRelationFilter
   suggestions?: Prisma.FragranceSuggestionListRelationFilter
@@ -386,8 +380,6 @@ export type UserCreateInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -417,8 +409,6 @@ export type UserUncheckedCreateInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -448,8 +438,6 @@ export type UserUpdateInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -479,8 +467,6 @@ export type UserUncheckedUpdateInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -730,34 +716,6 @@ export type UserUpdateOneRequiredWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMessagesInput, Prisma.UserUpdateWithoutMessagesInput>, Prisma.UserUncheckedUpdateWithoutMessagesInput>
 }
 
-export type UserCreateNestedOneWithoutPurchasesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPurchasesInput, Prisma.UserUncheckedCreateWithoutPurchasesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPurchasesInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserCreateNestedOneWithoutSalesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSalesInput, Prisma.UserUncheckedCreateWithoutSalesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSalesInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutPurchasesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPurchasesInput, Prisma.UserUncheckedCreateWithoutPurchasesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPurchasesInput
-  upsert?: Prisma.UserUpsertWithoutPurchasesInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPurchasesInput, Prisma.UserUpdateWithoutPurchasesInput>, Prisma.UserUncheckedUpdateWithoutPurchasesInput>
-}
-
-export type UserUpdateOneRequiredWithoutSalesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSalesInput, Prisma.UserUncheckedCreateWithoutSalesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSalesInput
-  upsert?: Prisma.UserUpsertWithoutSalesInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSalesInput, Prisma.UserUpdateWithoutSalesInput>, Prisma.UserUncheckedUpdateWithoutSalesInput>
-}
-
 export type UserCreateNestedOneWithoutReviewsWrittenInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsWrittenInput, Prisma.UserUncheckedCreateWithoutReviewsWrittenInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsWrittenInput
@@ -849,8 +807,6 @@ export type UserCreateWithoutRefreshTokensInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -879,8 +835,6 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -925,8 +879,6 @@ export type UserUpdateWithoutRefreshTokensInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -955,8 +907,6 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -986,8 +936,6 @@ export type UserCreateWithoutSuggestionsInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   reviewedSuggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutReviewedByInput
@@ -1016,8 +964,6 @@ export type UserUncheckedCreateWithoutSuggestionsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutReviewedByInput
@@ -1051,8 +997,6 @@ export type UserCreateWithoutReviewedSuggestionsInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -1081,8 +1025,6 @@ export type UserUncheckedCreateWithoutReviewedSuggestionsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -1127,8 +1069,6 @@ export type UserUpdateWithoutSuggestionsInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUpdateManyWithoutReviewedByNestedInput
@@ -1157,8 +1097,6 @@ export type UserUncheckedUpdateWithoutSuggestionsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -1198,8 +1136,6 @@ export type UserUpdateWithoutReviewedSuggestionsInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -1228,8 +1164,6 @@ export type UserUncheckedUpdateWithoutReviewedSuggestionsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -1257,8 +1191,6 @@ export type UserCreateWithoutListingsInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -1287,8 +1219,6 @@ export type UserUncheckedCreateWithoutListingsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -1333,8 +1263,6 @@ export type UserUpdateWithoutListingsInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -1363,8 +1291,6 @@ export type UserUncheckedUpdateWithoutListingsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -1393,8 +1319,6 @@ export type UserCreateWithoutFavoritesInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -1423,8 +1347,6 @@ export type UserUncheckedCreateWithoutFavoritesInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -1469,8 +1391,6 @@ export type UserUpdateWithoutFavoritesInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -1499,8 +1419,6 @@ export type UserUncheckedUpdateWithoutFavoritesInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -1529,8 +1447,6 @@ export type UserCreateWithoutConversationsAsBuyerInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -1559,8 +1475,6 @@ export type UserUncheckedCreateWithoutConversationsAsBuyerInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -1594,8 +1508,6 @@ export type UserCreateWithoutConversationsAsSellerInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -1624,8 +1536,6 @@ export type UserUncheckedCreateWithoutConversationsAsSellerInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -1670,8 +1580,6 @@ export type UserUpdateWithoutConversationsAsBuyerInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -1700,8 +1608,6 @@ export type UserUncheckedUpdateWithoutConversationsAsBuyerInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -1741,8 +1647,6 @@ export type UserUpdateWithoutConversationsAsSellerInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -1771,8 +1675,6 @@ export type UserUncheckedUpdateWithoutConversationsAsSellerInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -1801,8 +1703,6 @@ export type UserCreateWithoutMessagesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -1831,8 +1731,6 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -1877,8 +1775,6 @@ export type UserUpdateWithoutMessagesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -1907,280 +1803,6 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
-  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
-  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
-  suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
-  reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutReviewedByNestedInput
-  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
-  reportedUsers?: Prisma.ReportUncheckedUpdateManyWithoutReportedUserNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-}
-
-export type UserCreateWithoutPurchasesInput = {
-  id?: string
-  email: string
-  username: string
-  passwordHash: string
-  displayName: string
-  bio?: string | null
-  city?: string | null
-  avatarUrl?: string | null
-  role?: $Enums.UserRole
-  emailVerifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
-  listings?: Prisma.ListingCreateNestedManyWithoutSellerInput
-  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
-  conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
-  conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
-  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
-  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
-  suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
-  reviewedSuggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutReviewedByInput
-  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
-  reportedUsers?: Prisma.ReportCreateNestedManyWithoutReportedUserInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutPurchasesInput = {
-  id?: string
-  email: string
-  username: string
-  passwordHash: string
-  displayName: string
-  bio?: string | null
-  city?: string | null
-  avatarUrl?: string | null
-  role?: $Enums.UserRole
-  emailVerifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
-  listings?: Prisma.ListingUncheckedCreateNestedManyWithoutSellerInput
-  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
-  conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
-  conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
-  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
-  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
-  suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
-  reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutReviewedByInput
-  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
-  reportedUsers?: Prisma.ReportUncheckedCreateNestedManyWithoutReportedUserInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutPurchasesInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutPurchasesInput, Prisma.UserUncheckedCreateWithoutPurchasesInput>
-}
-
-export type UserCreateWithoutSalesInput = {
-  id?: string
-  email: string
-  username: string
-  passwordHash: string
-  displayName: string
-  bio?: string | null
-  city?: string | null
-  avatarUrl?: string | null
-  role?: $Enums.UserRole
-  emailVerifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
-  listings?: Prisma.ListingCreateNestedManyWithoutSellerInput
-  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
-  conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
-  conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
-  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
-  suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
-  reviewedSuggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutReviewedByInput
-  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
-  reportedUsers?: Prisma.ReportCreateNestedManyWithoutReportedUserInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutSalesInput = {
-  id?: string
-  email: string
-  username: string
-  passwordHash: string
-  displayName: string
-  bio?: string | null
-  city?: string | null
-  avatarUrl?: string | null
-  role?: $Enums.UserRole
-  emailVerifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
-  listings?: Prisma.ListingUncheckedCreateNestedManyWithoutSellerInput
-  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
-  conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
-  conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
-  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
-  suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
-  reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutReviewedByInput
-  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
-  reportedUsers?: Prisma.ReportUncheckedCreateNestedManyWithoutReportedUserInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutSalesInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutSalesInput, Prisma.UserUncheckedCreateWithoutSalesInput>
-}
-
-export type UserUpsertWithoutPurchasesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutPurchasesInput, Prisma.UserUncheckedUpdateWithoutPurchasesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutPurchasesInput, Prisma.UserUncheckedCreateWithoutPurchasesInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutPurchasesInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutPurchasesInput, Prisma.UserUncheckedUpdateWithoutPurchasesInput>
-}
-
-export type UserUpdateWithoutPurchasesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
-  listings?: Prisma.ListingUpdateManyWithoutSellerNestedInput
-  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
-  conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
-  conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
-  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
-  reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
-  suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
-  reviewedSuggestions?: Prisma.FragranceSuggestionUpdateManyWithoutReviewedByNestedInput
-  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
-  reportedUsers?: Prisma.ReportUpdateManyWithoutReportedUserNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutPurchasesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
-  listings?: Prisma.ListingUncheckedUpdateManyWithoutSellerNestedInput
-  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
-  conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
-  conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
-  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
-  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
-  suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
-  reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutReviewedByNestedInput
-  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
-  reportedUsers?: Prisma.ReportUncheckedUpdateManyWithoutReportedUserNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-}
-
-export type UserUpsertWithoutSalesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutSalesInput, Prisma.UserUncheckedUpdateWithoutSalesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutSalesInput, Prisma.UserUncheckedCreateWithoutSalesInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutSalesInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutSalesInput, Prisma.UserUncheckedUpdateWithoutSalesInput>
-}
-
-export type UserUpdateWithoutSalesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
-  listings?: Prisma.ListingUpdateManyWithoutSellerNestedInput
-  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
-  conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
-  conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
-  reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
-  suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
-  reviewedSuggestions?: Prisma.FragranceSuggestionUpdateManyWithoutReviewedByNestedInput
-  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
-  reportedUsers?: Prisma.ReportUpdateManyWithoutReportedUserNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutSalesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
-  listings?: Prisma.ListingUncheckedUpdateManyWithoutSellerNestedInput
-  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
-  conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
-  conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -2210,8 +1832,6 @@ export type UserCreateWithoutReviewsWrittenInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
   reviewedSuggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutReviewedByInput
@@ -2240,8 +1860,6 @@ export type UserUncheckedCreateWithoutReviewsWrittenInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutReviewedByInput
@@ -2275,8 +1893,6 @@ export type UserCreateWithoutReviewsReceivedInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
   reviewedSuggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutReviewedByInput
@@ -2305,8 +1921,6 @@ export type UserUncheckedCreateWithoutReviewsReceivedInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutReviewedByInput
@@ -2351,8 +1965,6 @@ export type UserUpdateWithoutReviewsWrittenInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUpdateManyWithoutReviewedByNestedInput
@@ -2381,8 +1993,6 @@ export type UserUncheckedUpdateWithoutReviewsWrittenInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2422,8 +2032,6 @@ export type UserUpdateWithoutReviewsReceivedInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUpdateManyWithoutReviewedByNestedInput
@@ -2452,8 +2060,6 @@ export type UserUncheckedUpdateWithoutReviewsReceivedInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedSuggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2482,8 +2088,6 @@ export type UserCreateWithoutReportsInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -2512,8 +2116,6 @@ export type UserUncheckedCreateWithoutReportsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -2547,8 +2149,6 @@ export type UserCreateWithoutReportedUsersInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -2577,8 +2177,6 @@ export type UserUncheckedCreateWithoutReportedUsersInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -2623,8 +2221,6 @@ export type UserUpdateWithoutReportsInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -2653,8 +2249,6 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -2694,8 +2288,6 @@ export type UserUpdateWithoutReportedUsersInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -2724,8 +2316,6 @@ export type UserUncheckedUpdateWithoutReportedUsersInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -2754,8 +2344,6 @@ export type UserCreateWithoutNotificationsInput = {
   conversationsAsBuyer?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionCreateNestedManyWithoutSubmittedByInput
@@ -2784,8 +2372,6 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   conversationsAsSeller?: Prisma.ConversationUncheckedCreateNestedManyWithoutSellerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  purchases?: Prisma.TransactionUncheckedCreateNestedManyWithoutBuyerInput
-  sales?: Prisma.TransactionUncheckedCreateNestedManyWithoutSellerInput
   reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutAuthorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRecipientInput
   suggestions?: Prisma.FragranceSuggestionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -2830,8 +2416,6 @@ export type UserUpdateWithoutNotificationsInput = {
   conversationsAsBuyer?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUpdateManyWithoutSubmittedByNestedInput
@@ -2860,8 +2444,6 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   conversationsAsBuyer?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   conversationsAsSeller?: Prisma.ConversationUncheckedUpdateManyWithoutSellerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  purchases?: Prisma.TransactionUncheckedUpdateManyWithoutBuyerNestedInput
-  sales?: Prisma.TransactionUncheckedUpdateManyWithoutSellerNestedInput
   reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutAuthorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRecipientNestedInput
   suggestions?: Prisma.FragranceSuggestionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -2882,8 +2464,6 @@ export type UserCountOutputType = {
   conversationsAsBuyer: number
   conversationsAsSeller: number
   messages: number
-  purchases: number
-  sales: number
   reviewsWritten: number
   reviewsReceived: number
   suggestions: number
@@ -2900,8 +2480,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   conversationsAsBuyer?: boolean | UserCountOutputTypeCountConversationsAsBuyerArgs
   conversationsAsSeller?: boolean | UserCountOutputTypeCountConversationsAsSellerArgs
   messages?: boolean | UserCountOutputTypeCountMessagesArgs
-  purchases?: boolean | UserCountOutputTypeCountPurchasesArgs
-  sales?: boolean | UserCountOutputTypeCountSalesArgs
   reviewsWritten?: boolean | UserCountOutputTypeCountReviewsWrittenArgs
   reviewsReceived?: boolean | UserCountOutputTypeCountReviewsReceivedArgs
   suggestions?: boolean | UserCountOutputTypeCountSuggestionsArgs
@@ -2961,20 +2539,6 @@ export type UserCountOutputTypeCountConversationsAsSellerArgs<ExtArgs extends ru
  */
 export type UserCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MessageWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TransactionWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountSalesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TransactionWhereInput
 }
 
 /**
@@ -3047,8 +2611,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   conversationsAsBuyer?: boolean | Prisma.User$conversationsAsBuyerArgs<ExtArgs>
   conversationsAsSeller?: boolean | Prisma.User$conversationsAsSellerArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
-  purchases?: boolean | Prisma.User$purchasesArgs<ExtArgs>
-  sales?: boolean | Prisma.User$salesArgs<ExtArgs>
   reviewsWritten?: boolean | Prisma.User$reviewsWrittenArgs<ExtArgs>
   reviewsReceived?: boolean | Prisma.User$reviewsReceivedArgs<ExtArgs>
   suggestions?: boolean | Prisma.User$suggestionsArgs<ExtArgs>
@@ -3115,8 +2677,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   conversationsAsBuyer?: boolean | Prisma.User$conversationsAsBuyerArgs<ExtArgs>
   conversationsAsSeller?: boolean | Prisma.User$conversationsAsSellerArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
-  purchases?: boolean | Prisma.User$purchasesArgs<ExtArgs>
-  sales?: boolean | Prisma.User$salesArgs<ExtArgs>
   reviewsWritten?: boolean | Prisma.User$reviewsWrittenArgs<ExtArgs>
   reviewsReceived?: boolean | Prisma.User$reviewsReceivedArgs<ExtArgs>
   suggestions?: boolean | Prisma.User$suggestionsArgs<ExtArgs>
@@ -3138,8 +2698,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     conversationsAsBuyer: Prisma.$ConversationPayload<ExtArgs>[]
     conversationsAsSeller: Prisma.$ConversationPayload<ExtArgs>[]
     messages: Prisma.$MessagePayload<ExtArgs>[]
-    purchases: Prisma.$TransactionPayload<ExtArgs>[]
-    sales: Prisma.$TransactionPayload<ExtArgs>[]
     reviewsWritten: Prisma.$ReviewPayload<ExtArgs>[]
     reviewsReceived: Prisma.$ReviewPayload<ExtArgs>[]
     suggestions: Prisma.$FragranceSuggestionPayload<ExtArgs>[]
@@ -3562,8 +3120,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   conversationsAsBuyer<T extends Prisma.User$conversationsAsBuyerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsAsBuyerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversationsAsSeller<T extends Prisma.User$conversationsAsSellerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsAsSellerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messages<T extends Prisma.User$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  purchases<T extends Prisma.User$purchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$purchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  sales<T extends Prisma.User$salesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$salesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewsWritten<T extends Prisma.User$reviewsWrittenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsWrittenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewsReceived<T extends Prisma.User$reviewsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   suggestions<T extends Prisma.User$suggestionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$suggestionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FragranceSuggestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4147,54 +3703,6 @@ export type User$messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.MessageScalarFieldEnum | Prisma.MessageScalarFieldEnum[]
-}
-
-/**
- * User.purchases
- */
-export type User$purchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Transaction
-   */
-  select?: Prisma.TransactionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Transaction
-   */
-  omit?: Prisma.TransactionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TransactionInclude<ExtArgs> | null
-  where?: Prisma.TransactionWhereInput
-  orderBy?: Prisma.TransactionOrderByWithRelationInput | Prisma.TransactionOrderByWithRelationInput[]
-  cursor?: Prisma.TransactionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[]
-}
-
-/**
- * User.sales
- */
-export type User$salesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Transaction
-   */
-  select?: Prisma.TransactionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Transaction
-   */
-  omit?: Prisma.TransactionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TransactionInclude<ExtArgs> | null
-  where?: Prisma.TransactionWhereInput
-  orderBy?: Prisma.TransactionOrderByWithRelationInput | Prisma.TransactionOrderByWithRelationInput[]
-  cursor?: Prisma.TransactionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[]
 }
 
 /**

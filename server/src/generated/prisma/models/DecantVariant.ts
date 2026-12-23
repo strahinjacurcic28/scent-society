@@ -249,7 +249,6 @@ export type DecantVariantWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"DecantVariant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DecantVariant"> | Date | string
   listing?: Prisma.XOR<Prisma.ListingScalarRelationFilter, Prisma.ListingWhereInput>
-  transactions?: Prisma.TransactionListRelationFilter
 }
 
 export type DecantVariantOrderByWithRelationInput = {
@@ -262,7 +261,6 @@ export type DecantVariantOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   listing?: Prisma.ListingOrderByWithRelationInput
-  transactions?: Prisma.TransactionOrderByRelationAggregateInput
 }
 
 export type DecantVariantWhereUniqueInput = Prisma.AtLeast<{
@@ -279,7 +277,6 @@ export type DecantVariantWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"DecantVariant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DecantVariant"> | Date | string
   listing?: Prisma.XOR<Prisma.ListingScalarRelationFilter, Prisma.ListingWhereInput>
-  transactions?: Prisma.TransactionListRelationFilter
 }, "id" | "listingId_volumeMl">
 
 export type DecantVariantOrderByWithAggregationInput = {
@@ -321,7 +318,6 @@ export type DecantVariantCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.ListingCreateNestedOneWithoutDecantVariantsInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutDecantVariantInput
 }
 
 export type DecantVariantUncheckedCreateInput = {
@@ -333,7 +329,6 @@ export type DecantVariantUncheckedCreateInput = {
   atomizerType?: $Enums.AtomizerType
   createdAt?: Date | string
   updatedAt?: Date | string
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutDecantVariantInput
 }
 
 export type DecantVariantUpdateInput = {
@@ -345,7 +340,6 @@ export type DecantVariantUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.ListingUpdateOneRequiredWithoutDecantVariantsNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutDecantVariantNestedInput
 }
 
 export type DecantVariantUncheckedUpdateInput = {
@@ -357,7 +351,6 @@ export type DecantVariantUncheckedUpdateInput = {
   atomizerType?: Prisma.EnumAtomizerTypeFieldUpdateOperationsInput | $Enums.AtomizerType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutDecantVariantNestedInput
 }
 
 export type DecantVariantCreateManyInput = {
@@ -452,11 +445,6 @@ export type DecantVariantSumOrderByAggregateInput = {
   stock?: Prisma.SortOrder
 }
 
-export type DecantVariantNullableScalarRelationFilter = {
-  is?: Prisma.DecantVariantWhereInput | null
-  isNot?: Prisma.DecantVariantWhereInput | null
-}
-
 export type DecantVariantCreateNestedManyWithoutListingInput = {
   create?: Prisma.XOR<Prisma.DecantVariantCreateWithoutListingInput, Prisma.DecantVariantUncheckedCreateWithoutListingInput> | Prisma.DecantVariantCreateWithoutListingInput[] | Prisma.DecantVariantUncheckedCreateWithoutListingInput[]
   connectOrCreate?: Prisma.DecantVariantCreateOrConnectWithoutListingInput | Prisma.DecantVariantCreateOrConnectWithoutListingInput[]
@@ -503,22 +491,6 @@ export type EnumAtomizerTypeFieldUpdateOperationsInput = {
   set?: $Enums.AtomizerType
 }
 
-export type DecantVariantCreateNestedOneWithoutTransactionsInput = {
-  create?: Prisma.XOR<Prisma.DecantVariantCreateWithoutTransactionsInput, Prisma.DecantVariantUncheckedCreateWithoutTransactionsInput>
-  connectOrCreate?: Prisma.DecantVariantCreateOrConnectWithoutTransactionsInput
-  connect?: Prisma.DecantVariantWhereUniqueInput
-}
-
-export type DecantVariantUpdateOneWithoutTransactionsNestedInput = {
-  create?: Prisma.XOR<Prisma.DecantVariantCreateWithoutTransactionsInput, Prisma.DecantVariantUncheckedCreateWithoutTransactionsInput>
-  connectOrCreate?: Prisma.DecantVariantCreateOrConnectWithoutTransactionsInput
-  upsert?: Prisma.DecantVariantUpsertWithoutTransactionsInput
-  disconnect?: Prisma.DecantVariantWhereInput | boolean
-  delete?: Prisma.DecantVariantWhereInput | boolean
-  connect?: Prisma.DecantVariantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.DecantVariantUpdateToOneWithWhereWithoutTransactionsInput, Prisma.DecantVariantUpdateWithoutTransactionsInput>, Prisma.DecantVariantUncheckedUpdateWithoutTransactionsInput>
-}
-
 export type DecantVariantCreateWithoutListingInput = {
   id?: string
   volumeMl: number
@@ -527,7 +499,6 @@ export type DecantVariantCreateWithoutListingInput = {
   atomizerType?: $Enums.AtomizerType
   createdAt?: Date | string
   updatedAt?: Date | string
-  transactions?: Prisma.TransactionCreateNestedManyWithoutDecantVariantInput
 }
 
 export type DecantVariantUncheckedCreateWithoutListingInput = {
@@ -538,7 +509,6 @@ export type DecantVariantUncheckedCreateWithoutListingInput = {
   atomizerType?: $Enums.AtomizerType
   createdAt?: Date | string
   updatedAt?: Date | string
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutDecantVariantInput
 }
 
 export type DecantVariantCreateOrConnectWithoutListingInput = {
@@ -581,66 +551,6 @@ export type DecantVariantScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"DecantVariant"> | Date | string
 }
 
-export type DecantVariantCreateWithoutTransactionsInput = {
-  id?: string
-  volumeMl: number
-  priceRsd: number
-  stock?: number
-  atomizerType?: $Enums.AtomizerType
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  listing: Prisma.ListingCreateNestedOneWithoutDecantVariantsInput
-}
-
-export type DecantVariantUncheckedCreateWithoutTransactionsInput = {
-  id?: string
-  listingId: string
-  volumeMl: number
-  priceRsd: number
-  stock?: number
-  atomizerType?: $Enums.AtomizerType
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type DecantVariantCreateOrConnectWithoutTransactionsInput = {
-  where: Prisma.DecantVariantWhereUniqueInput
-  create: Prisma.XOR<Prisma.DecantVariantCreateWithoutTransactionsInput, Prisma.DecantVariantUncheckedCreateWithoutTransactionsInput>
-}
-
-export type DecantVariantUpsertWithoutTransactionsInput = {
-  update: Prisma.XOR<Prisma.DecantVariantUpdateWithoutTransactionsInput, Prisma.DecantVariantUncheckedUpdateWithoutTransactionsInput>
-  create: Prisma.XOR<Prisma.DecantVariantCreateWithoutTransactionsInput, Prisma.DecantVariantUncheckedCreateWithoutTransactionsInput>
-  where?: Prisma.DecantVariantWhereInput
-}
-
-export type DecantVariantUpdateToOneWithWhereWithoutTransactionsInput = {
-  where?: Prisma.DecantVariantWhereInput
-  data: Prisma.XOR<Prisma.DecantVariantUpdateWithoutTransactionsInput, Prisma.DecantVariantUncheckedUpdateWithoutTransactionsInput>
-}
-
-export type DecantVariantUpdateWithoutTransactionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
-  priceRsd?: Prisma.IntFieldUpdateOperationsInput | number
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
-  atomizerType?: Prisma.EnumAtomizerTypeFieldUpdateOperationsInput | $Enums.AtomizerType
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  listing?: Prisma.ListingUpdateOneRequiredWithoutDecantVariantsNestedInput
-}
-
-export type DecantVariantUncheckedUpdateWithoutTransactionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  listingId?: Prisma.StringFieldUpdateOperationsInput | string
-  volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
-  priceRsd?: Prisma.IntFieldUpdateOperationsInput | number
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
-  atomizerType?: Prisma.EnumAtomizerTypeFieldUpdateOperationsInput | $Enums.AtomizerType
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
 export type DecantVariantCreateManyListingInput = {
   id?: string
   volumeMl: number
@@ -659,7 +569,6 @@ export type DecantVariantUpdateWithoutListingInput = {
   atomizerType?: Prisma.EnumAtomizerTypeFieldUpdateOperationsInput | $Enums.AtomizerType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  transactions?: Prisma.TransactionUpdateManyWithoutDecantVariantNestedInput
 }
 
 export type DecantVariantUncheckedUpdateWithoutListingInput = {
@@ -670,7 +579,6 @@ export type DecantVariantUncheckedUpdateWithoutListingInput = {
   atomizerType?: Prisma.EnumAtomizerTypeFieldUpdateOperationsInput | $Enums.AtomizerType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutDecantVariantNestedInput
 }
 
 export type DecantVariantUncheckedUpdateManyWithoutListingInput = {
@@ -684,35 +592,6 @@ export type DecantVariantUncheckedUpdateManyWithoutListingInput = {
 }
 
 
-/**
- * Count Type DecantVariantCountOutputType
- */
-
-export type DecantVariantCountOutputType = {
-  transactions: number
-}
-
-export type DecantVariantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  transactions?: boolean | DecantVariantCountOutputTypeCountTransactionsArgs
-}
-
-/**
- * DecantVariantCountOutputType without action
- */
-export type DecantVariantCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DecantVariantCountOutputType
-   */
-  select?: Prisma.DecantVariantCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * DecantVariantCountOutputType without action
- */
-export type DecantVariantCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TransactionWhereInput
-}
-
 
 export type DecantVariantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -724,8 +603,6 @@ export type DecantVariantSelect<ExtArgs extends runtime.Types.Extensions.Interna
   createdAt?: boolean
   updatedAt?: boolean
   listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
-  transactions?: boolean | Prisma.DecantVariant$transactionsArgs<ExtArgs>
-  _count?: boolean | Prisma.DecantVariantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["decantVariant"]>
 
 export type DecantVariantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -766,8 +643,6 @@ export type DecantVariantSelectScalar = {
 export type DecantVariantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "listingId" | "volumeMl" | "priceRsd" | "stock" | "atomizerType" | "createdAt" | "updatedAt", ExtArgs["result"]["decantVariant"]>
 export type DecantVariantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
-  transactions?: boolean | Prisma.DecantVariant$transactionsArgs<ExtArgs>
-  _count?: boolean | Prisma.DecantVariantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DecantVariantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
@@ -780,7 +655,6 @@ export type $DecantVariantPayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "DecantVariant"
   objects: {
     listing: Prisma.$ListingPayload<ExtArgs>
-    transactions: Prisma.$TransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1186,7 +1060,6 @@ readonly fields: DecantVariantFieldRefs;
 export interface Prisma__DecantVariantClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   listing<T extends Prisma.ListingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ListingDefaultArgs<ExtArgs>>): Prisma.Prisma__ListingClient<runtime.Types.Result.GetResult<Prisma.$ListingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  transactions<T extends Prisma.DecantVariant$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DecantVariant$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1622,30 +1495,6 @@ export type DecantVariantDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many DecantVariants to delete.
    */
   limit?: number
-}
-
-/**
- * DecantVariant.transactions
- */
-export type DecantVariant$transactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Transaction
-   */
-  select?: Prisma.TransactionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Transaction
-   */
-  omit?: Prisma.TransactionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TransactionInclude<ExtArgs> | null
-  where?: Prisma.TransactionWhereInput
-  orderBy?: Prisma.TransactionOrderByWithRelationInput | Prisma.TransactionOrderByWithRelationInput[]
-  cursor?: Prisma.TransactionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[]
 }
 
 /**

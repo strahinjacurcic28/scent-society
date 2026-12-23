@@ -94,17 +94,6 @@ export const AtomizerType = {
 export type AtomizerType = (typeof AtomizerType)[keyof typeof AtomizerType]
 
 
-export const TransactionStatus = {
-  PENDING: 'PENDING',
-  RESERVED: 'RESERVED',
-  COMPLETED: 'COMPLETED',
-  CANCELLED: 'CANCELLED',
-  DISPUTED: 'DISPUTED'
-} as const
-
-export type TransactionStatus = (typeof TransactionStatus)[keyof typeof TransactionStatus]
-
-
 export const ReportStatus = {
   PENDING: 'PENDING',
   REVIEWED: 'REVIEWED',
@@ -118,7 +107,6 @@ export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
 export const NotificationType = {
   NEW_MESSAGE: 'NEW_MESSAGE',
   LISTING_RESERVED: 'LISTING_RESERVED',
-  TRANSACTION_COMPLETED: 'TRANSACTION_COMPLETED',
   NEW_REVIEW: 'NEW_REVIEW',
   LISTING_FAVORITED: 'LISTING_FAVORITED',
   SUGGESTION_APPROVED: 'SUGGESTION_APPROVED',

@@ -318,7 +318,7 @@ export type ListingWhereInput = {
   decantVariants?: Prisma.DecantVariantListRelationFilter
   favorites?: Prisma.FavoriteListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
-  transactions?: Prisma.TransactionListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
   reports?: Prisma.ReportListRelationFilter
 }
 
@@ -345,7 +345,7 @@ export type ListingOrderByWithRelationInput = {
   decantVariants?: Prisma.DecantVariantOrderByRelationAggregateInput
   favorites?: Prisma.FavoriteOrderByRelationAggregateInput
   conversations?: Prisma.ConversationOrderByRelationAggregateInput
-  transactions?: Prisma.TransactionOrderByRelationAggregateInput
+  reviews?: Prisma.ReviewOrderByRelationAggregateInput
   reports?: Prisma.ReportOrderByRelationAggregateInput
 }
 
@@ -375,7 +375,7 @@ export type ListingWhereUniqueInput = Prisma.AtLeast<{
   decantVariants?: Prisma.DecantVariantListRelationFilter
   favorites?: Prisma.FavoriteListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
-  transactions?: Prisma.TransactionListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
   reports?: Prisma.ReportListRelationFilter
 }, "id">
 
@@ -446,7 +446,7 @@ export type ListingCreateInput = {
   decantVariants?: Prisma.DecantVariantCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportCreateNestedManyWithoutListingInput
 }
 
@@ -471,7 +471,7 @@ export type ListingUncheckedCreateInput = {
   decantVariants?: Prisma.DecantVariantUncheckedCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutListingInput
 }
 
@@ -496,7 +496,7 @@ export type ListingUpdateInput = {
   decantVariants?: Prisma.DecantVariantUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUpdateManyWithoutListingNestedInput
 }
 
@@ -521,7 +521,7 @@ export type ListingUncheckedUpdateInput = {
   decantVariants?: Prisma.DecantVariantUncheckedUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutListingNestedInput
 }
 
@@ -825,18 +825,18 @@ export type ListingUpdateOneRequiredWithoutConversationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ListingUpdateToOneWithWhereWithoutConversationsInput, Prisma.ListingUpdateWithoutConversationsInput>, Prisma.ListingUncheckedUpdateWithoutConversationsInput>
 }
 
-export type ListingCreateNestedOneWithoutTransactionsInput = {
-  create?: Prisma.XOR<Prisma.ListingCreateWithoutTransactionsInput, Prisma.ListingUncheckedCreateWithoutTransactionsInput>
-  connectOrCreate?: Prisma.ListingCreateOrConnectWithoutTransactionsInput
+export type ListingCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.ListingCreateWithoutReviewsInput, Prisma.ListingUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.ListingCreateOrConnectWithoutReviewsInput
   connect?: Prisma.ListingWhereUniqueInput
 }
 
-export type ListingUpdateOneRequiredWithoutTransactionsNestedInput = {
-  create?: Prisma.XOR<Prisma.ListingCreateWithoutTransactionsInput, Prisma.ListingUncheckedCreateWithoutTransactionsInput>
-  connectOrCreate?: Prisma.ListingCreateOrConnectWithoutTransactionsInput
-  upsert?: Prisma.ListingUpsertWithoutTransactionsInput
+export type ListingUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.ListingCreateWithoutReviewsInput, Prisma.ListingUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.ListingCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.ListingUpsertWithoutReviewsInput
   connect?: Prisma.ListingWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ListingUpdateToOneWithWhereWithoutTransactionsInput, Prisma.ListingUpdateWithoutTransactionsInput>, Prisma.ListingUncheckedUpdateWithoutTransactionsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ListingUpdateToOneWithWhereWithoutReviewsInput, Prisma.ListingUpdateWithoutReviewsInput>, Prisma.ListingUncheckedUpdateWithoutReviewsInput>
 }
 
 export type ListingCreateNestedOneWithoutReportsInput = {
@@ -875,7 +875,7 @@ export type ListingCreateWithoutSellerInput = {
   decantVariants?: Prisma.DecantVariantCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportCreateNestedManyWithoutListingInput
 }
 
@@ -899,7 +899,7 @@ export type ListingUncheckedCreateWithoutSellerInput = {
   decantVariants?: Prisma.DecantVariantUncheckedCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutListingInput
 }
 
@@ -971,7 +971,7 @@ export type ListingCreateWithoutFragranceInput = {
   decantVariants?: Prisma.DecantVariantCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportCreateNestedManyWithoutListingInput
 }
 
@@ -995,7 +995,7 @@ export type ListingUncheckedCreateWithoutFragranceInput = {
   decantVariants?: Prisma.DecantVariantUncheckedCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutListingInput
 }
 
@@ -1045,7 +1045,7 @@ export type ListingCreateWithoutImagesInput = {
   decantVariants?: Prisma.DecantVariantCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportCreateNestedManyWithoutListingInput
 }
 
@@ -1069,7 +1069,7 @@ export type ListingUncheckedCreateWithoutImagesInput = {
   decantVariants?: Prisma.DecantVariantUncheckedCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutListingInput
 }
 
@@ -1109,7 +1109,7 @@ export type ListingUpdateWithoutImagesInput = {
   decantVariants?: Prisma.DecantVariantUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUpdateManyWithoutListingNestedInput
 }
 
@@ -1133,7 +1133,7 @@ export type ListingUncheckedUpdateWithoutImagesInput = {
   decantVariants?: Prisma.DecantVariantUncheckedUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutListingNestedInput
 }
 
@@ -1157,7 +1157,7 @@ export type ListingCreateWithoutDecantVariantsInput = {
   images?: Prisma.ListingImageCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportCreateNestedManyWithoutListingInput
 }
 
@@ -1181,7 +1181,7 @@ export type ListingUncheckedCreateWithoutDecantVariantsInput = {
   images?: Prisma.ListingImageUncheckedCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutListingInput
 }
 
@@ -1221,7 +1221,7 @@ export type ListingUpdateWithoutDecantVariantsInput = {
   images?: Prisma.ListingImageUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUpdateManyWithoutListingNestedInput
 }
 
@@ -1245,7 +1245,7 @@ export type ListingUncheckedUpdateWithoutDecantVariantsInput = {
   images?: Prisma.ListingImageUncheckedUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutListingNestedInput
 }
 
@@ -1269,7 +1269,7 @@ export type ListingCreateWithoutFavoritesInput = {
   images?: Prisma.ListingImageCreateNestedManyWithoutListingInput
   decantVariants?: Prisma.DecantVariantCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportCreateNestedManyWithoutListingInput
 }
 
@@ -1293,7 +1293,7 @@ export type ListingUncheckedCreateWithoutFavoritesInput = {
   images?: Prisma.ListingImageUncheckedCreateNestedManyWithoutListingInput
   decantVariants?: Prisma.DecantVariantUncheckedCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutListingInput
 }
 
@@ -1333,7 +1333,7 @@ export type ListingUpdateWithoutFavoritesInput = {
   images?: Prisma.ListingImageUpdateManyWithoutListingNestedInput
   decantVariants?: Prisma.DecantVariantUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUpdateManyWithoutListingNestedInput
 }
 
@@ -1357,7 +1357,7 @@ export type ListingUncheckedUpdateWithoutFavoritesInput = {
   images?: Prisma.ListingImageUncheckedUpdateManyWithoutListingNestedInput
   decantVariants?: Prisma.DecantVariantUncheckedUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutListingNestedInput
 }
 
@@ -1381,7 +1381,7 @@ export type ListingCreateWithoutConversationsInput = {
   images?: Prisma.ListingImageCreateNestedManyWithoutListingInput
   decantVariants?: Prisma.DecantVariantCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportCreateNestedManyWithoutListingInput
 }
 
@@ -1405,7 +1405,7 @@ export type ListingUncheckedCreateWithoutConversationsInput = {
   images?: Prisma.ListingImageUncheckedCreateNestedManyWithoutListingInput
   decantVariants?: Prisma.DecantVariantUncheckedCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutListingInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutListingInput
 }
 
@@ -1445,7 +1445,7 @@ export type ListingUpdateWithoutConversationsInput = {
   images?: Prisma.ListingImageUpdateManyWithoutListingNestedInput
   decantVariants?: Prisma.DecantVariantUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUpdateManyWithoutListingNestedInput
 }
 
@@ -1469,11 +1469,11 @@ export type ListingUncheckedUpdateWithoutConversationsInput = {
   images?: Prisma.ListingImageUncheckedUpdateManyWithoutListingNestedInput
   decantVariants?: Prisma.DecantVariantUncheckedUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutListingNestedInput
 }
 
-export type ListingCreateWithoutTransactionsInput = {
+export type ListingCreateWithoutReviewsInput = {
   id?: string
   type: $Enums.ListingType
   status?: $Enums.ListingStatus
@@ -1497,7 +1497,7 @@ export type ListingCreateWithoutTransactionsInput = {
   reports?: Prisma.ReportCreateNestedManyWithoutListingInput
 }
 
-export type ListingUncheckedCreateWithoutTransactionsInput = {
+export type ListingUncheckedCreateWithoutReviewsInput = {
   id?: string
   sellerId: string
   fragranceId: string
@@ -1521,23 +1521,23 @@ export type ListingUncheckedCreateWithoutTransactionsInput = {
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutListingInput
 }
 
-export type ListingCreateOrConnectWithoutTransactionsInput = {
+export type ListingCreateOrConnectWithoutReviewsInput = {
   where: Prisma.ListingWhereUniqueInput
-  create: Prisma.XOR<Prisma.ListingCreateWithoutTransactionsInput, Prisma.ListingUncheckedCreateWithoutTransactionsInput>
+  create: Prisma.XOR<Prisma.ListingCreateWithoutReviewsInput, Prisma.ListingUncheckedCreateWithoutReviewsInput>
 }
 
-export type ListingUpsertWithoutTransactionsInput = {
-  update: Prisma.XOR<Prisma.ListingUpdateWithoutTransactionsInput, Prisma.ListingUncheckedUpdateWithoutTransactionsInput>
-  create: Prisma.XOR<Prisma.ListingCreateWithoutTransactionsInput, Prisma.ListingUncheckedCreateWithoutTransactionsInput>
+export type ListingUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.ListingUpdateWithoutReviewsInput, Prisma.ListingUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.ListingCreateWithoutReviewsInput, Prisma.ListingUncheckedCreateWithoutReviewsInput>
   where?: Prisma.ListingWhereInput
 }
 
-export type ListingUpdateToOneWithWhereWithoutTransactionsInput = {
+export type ListingUpdateToOneWithWhereWithoutReviewsInput = {
   where?: Prisma.ListingWhereInput
-  data: Prisma.XOR<Prisma.ListingUpdateWithoutTransactionsInput, Prisma.ListingUncheckedUpdateWithoutTransactionsInput>
+  data: Prisma.XOR<Prisma.ListingUpdateWithoutReviewsInput, Prisma.ListingUncheckedUpdateWithoutReviewsInput>
 }
 
-export type ListingUpdateWithoutTransactionsInput = {
+export type ListingUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumListingTypeFieldUpdateOperationsInput | $Enums.ListingType
   status?: Prisma.EnumListingStatusFieldUpdateOperationsInput | $Enums.ListingStatus
@@ -1561,7 +1561,7 @@ export type ListingUpdateWithoutTransactionsInput = {
   reports?: Prisma.ReportUpdateManyWithoutListingNestedInput
 }
 
-export type ListingUncheckedUpdateWithoutTransactionsInput = {
+export type ListingUncheckedUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   fragranceId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1606,7 +1606,7 @@ export type ListingCreateWithoutReportsInput = {
   decantVariants?: Prisma.DecantVariantCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutReportsInput = {
@@ -1630,7 +1630,7 @@ export type ListingUncheckedCreateWithoutReportsInput = {
   decantVariants?: Prisma.DecantVariantUncheckedCreateNestedManyWithoutListingInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutListingInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutReportsInput = {
@@ -1670,7 +1670,7 @@ export type ListingUpdateWithoutReportsInput = {
   decantVariants?: Prisma.DecantVariantUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutReportsInput = {
@@ -1694,7 +1694,7 @@ export type ListingUncheckedUpdateWithoutReportsInput = {
   decantVariants?: Prisma.DecantVariantUncheckedUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateManySellerInput = {
@@ -1735,7 +1735,7 @@ export type ListingUpdateWithoutSellerInput = {
   decantVariants?: Prisma.DecantVariantUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUpdateManyWithoutListingNestedInput
 }
 
@@ -1759,7 +1759,7 @@ export type ListingUncheckedUpdateWithoutSellerInput = {
   decantVariants?: Prisma.DecantVariantUncheckedUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutListingNestedInput
 }
 
@@ -1819,7 +1819,7 @@ export type ListingUpdateWithoutFragranceInput = {
   decantVariants?: Prisma.DecantVariantUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUpdateManyWithoutListingNestedInput
 }
 
@@ -1843,7 +1843,7 @@ export type ListingUncheckedUpdateWithoutFragranceInput = {
   decantVariants?: Prisma.DecantVariantUncheckedUpdateManyWithoutListingNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutListingNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutListingNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutListingNestedInput
 }
 
@@ -1875,7 +1875,7 @@ export type ListingCountOutputType = {
   decantVariants: number
   favorites: number
   conversations: number
-  transactions: number
+  reviews: number
   reports: number
 }
 
@@ -1884,7 +1884,7 @@ export type ListingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   decantVariants?: boolean | ListingCountOutputTypeCountDecantVariantsArgs
   favorites?: boolean | ListingCountOutputTypeCountFavoritesArgs
   conversations?: boolean | ListingCountOutputTypeCountConversationsArgs
-  transactions?: boolean | ListingCountOutputTypeCountTransactionsArgs
+  reviews?: boolean | ListingCountOutputTypeCountReviewsArgs
   reports?: boolean | ListingCountOutputTypeCountReportsArgs
 }
 
@@ -1929,8 +1929,8 @@ export type ListingCountOutputTypeCountConversationsArgs<ExtArgs extends runtime
 /**
  * ListingCountOutputType without action
  */
-export type ListingCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TransactionWhereInput
+export type ListingCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewWhereInput
 }
 
 /**
@@ -1964,7 +1964,7 @@ export type ListingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   decantVariants?: boolean | Prisma.Listing$decantVariantsArgs<ExtArgs>
   favorites?: boolean | Prisma.Listing$favoritesArgs<ExtArgs>
   conversations?: boolean | Prisma.Listing$conversationsArgs<ExtArgs>
-  transactions?: boolean | Prisma.Listing$transactionsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Listing$reviewsArgs<ExtArgs>
   reports?: boolean | Prisma.Listing$reportsArgs<ExtArgs>
   _count?: boolean | Prisma.ListingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["listing"]>
@@ -2038,7 +2038,7 @@ export type ListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   decantVariants?: boolean | Prisma.Listing$decantVariantsArgs<ExtArgs>
   favorites?: boolean | Prisma.Listing$favoritesArgs<ExtArgs>
   conversations?: boolean | Prisma.Listing$conversationsArgs<ExtArgs>
-  transactions?: boolean | Prisma.Listing$transactionsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Listing$reviewsArgs<ExtArgs>
   reports?: boolean | Prisma.Listing$reportsArgs<ExtArgs>
   _count?: boolean | Prisma.ListingCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -2060,7 +2060,7 @@ export type $ListingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     decantVariants: Prisma.$DecantVariantPayload<ExtArgs>[]
     favorites: Prisma.$FavoritePayload<ExtArgs>[]
     conversations: Prisma.$ConversationPayload<ExtArgs>[]
-    transactions: Prisma.$TransactionPayload<ExtArgs>[]
+    reviews: Prisma.$ReviewPayload<ExtArgs>[]
     reports: Prisma.$ReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2480,7 +2480,7 @@ export interface Prisma__ListingClient<T, Null = never, ExtArgs extends runtime.
   decantVariants<T extends Prisma.Listing$decantVariantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$decantVariantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DecantVariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   favorites<T extends Prisma.Listing$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversations<T extends Prisma.Listing$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  transactions<T extends Prisma.Listing$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.Listing$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reports<T extends Prisma.Listing$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3024,27 +3024,27 @@ export type Listing$conversationsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * Listing.transactions
+ * Listing.reviews
  */
-export type Listing$transactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Listing$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Transaction
+   * Select specific fields to fetch from the Review
    */
-  select?: Prisma.TransactionSelect<ExtArgs> | null
+  select?: Prisma.ReviewSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Transaction
+   * Omit specific fields from the Review
    */
-  omit?: Prisma.TransactionOmit<ExtArgs> | null
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.TransactionInclude<ExtArgs> | null
-  where?: Prisma.TransactionWhereInput
-  orderBy?: Prisma.TransactionOrderByWithRelationInput | Prisma.TransactionOrderByWithRelationInput[]
-  cursor?: Prisma.TransactionWhereUniqueInput
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
+  orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[]
+  distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
 }
 
 /**

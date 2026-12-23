@@ -36,7 +36,7 @@ export type ReviewSumAggregateOutputType = {
 
 export type ReviewMinAggregateOutputType = {
   id: string | null
-  transactionId: string | null
+  listingId: string | null
   authorId: string | null
   recipientId: string | null
   rating: number | null
@@ -46,7 +46,7 @@ export type ReviewMinAggregateOutputType = {
 
 export type ReviewMaxAggregateOutputType = {
   id: string | null
-  transactionId: string | null
+  listingId: string | null
   authorId: string | null
   recipientId: string | null
   rating: number | null
@@ -56,7 +56,7 @@ export type ReviewMaxAggregateOutputType = {
 
 export type ReviewCountAggregateOutputType = {
   id: number
-  transactionId: number
+  listingId: number
   authorId: number
   recipientId: number
   rating: number
@@ -76,7 +76,7 @@ export type ReviewSumAggregateInputType = {
 
 export type ReviewMinAggregateInputType = {
   id?: true
-  transactionId?: true
+  listingId?: true
   authorId?: true
   recipientId?: true
   rating?: true
@@ -86,7 +86,7 @@ export type ReviewMinAggregateInputType = {
 
 export type ReviewMaxAggregateInputType = {
   id?: true
-  transactionId?: true
+  listingId?: true
   authorId?: true
   recipientId?: true
   rating?: true
@@ -96,7 +96,7 @@ export type ReviewMaxAggregateInputType = {
 
 export type ReviewCountAggregateInputType = {
   id?: true
-  transactionId?: true
+  listingId?: true
   authorId?: true
   recipientId?: true
   rating?: true
@@ -193,7 +193,7 @@ export type ReviewGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type ReviewGroupByOutputType = {
   id: string
-  transactionId: string
+  listingId: string
   authorId: string
   recipientId: string
   rating: number
@@ -226,50 +226,50 @@ export type ReviewWhereInput = {
   OR?: Prisma.ReviewWhereInput[]
   NOT?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[]
   id?: Prisma.UuidFilter<"Review"> | string
-  transactionId?: Prisma.UuidFilter<"Review"> | string
+  listingId?: Prisma.UuidFilter<"Review"> | string
   authorId?: Prisma.UuidFilter<"Review"> | string
   recipientId?: Prisma.UuidFilter<"Review"> | string
   rating?: Prisma.IntFilter<"Review"> | number
   comment?: Prisma.StringNullableFilter<"Review"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
-  transaction?: Prisma.XOR<Prisma.TransactionScalarRelationFilter, Prisma.TransactionWhereInput>
+  listing?: Prisma.XOR<Prisma.ListingScalarRelationFilter, Prisma.ListingWhereInput>
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   recipient?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type ReviewOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  transactionId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   recipientId?: Prisma.SortOrder
   rating?: Prisma.SortOrder
   comment?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  transaction?: Prisma.TransactionOrderByWithRelationInput
+  listing?: Prisma.ListingOrderByWithRelationInput
   author?: Prisma.UserOrderByWithRelationInput
   recipient?: Prisma.UserOrderByWithRelationInput
 }
 
 export type ReviewWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  transactionId_authorId?: Prisma.ReviewTransactionIdAuthorIdCompoundUniqueInput
+  listingId_authorId?: Prisma.ReviewListingIdAuthorIdCompoundUniqueInput
   AND?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[]
   OR?: Prisma.ReviewWhereInput[]
   NOT?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[]
-  transactionId?: Prisma.UuidFilter<"Review"> | string
+  listingId?: Prisma.UuidFilter<"Review"> | string
   authorId?: Prisma.UuidFilter<"Review"> | string
   recipientId?: Prisma.UuidFilter<"Review"> | string
   rating?: Prisma.IntFilter<"Review"> | number
   comment?: Prisma.StringNullableFilter<"Review"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
-  transaction?: Prisma.XOR<Prisma.TransactionScalarRelationFilter, Prisma.TransactionWhereInput>
+  listing?: Prisma.XOR<Prisma.ListingScalarRelationFilter, Prisma.ListingWhereInput>
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   recipient?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "transactionId_authorId">
+}, "id" | "listingId_authorId">
 
 export type ReviewOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  transactionId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   recipientId?: Prisma.SortOrder
   rating?: Prisma.SortOrder
@@ -287,7 +287,7 @@ export type ReviewScalarWhereWithAggregatesInput = {
   OR?: Prisma.ReviewScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ReviewScalarWhereWithAggregatesInput | Prisma.ReviewScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Review"> | string
-  transactionId?: Prisma.UuidWithAggregatesFilter<"Review"> | string
+  listingId?: Prisma.UuidWithAggregatesFilter<"Review"> | string
   authorId?: Prisma.UuidWithAggregatesFilter<"Review"> | string
   recipientId?: Prisma.UuidWithAggregatesFilter<"Review"> | string
   rating?: Prisma.IntWithAggregatesFilter<"Review"> | number
@@ -300,14 +300,14 @@ export type ReviewCreateInput = {
   rating: number
   comment?: string | null
   createdAt?: Date | string
-  transaction: Prisma.TransactionCreateNestedOneWithoutReviewsInput
+  listing: Prisma.ListingCreateNestedOneWithoutReviewsInput
   author: Prisma.UserCreateNestedOneWithoutReviewsWrittenInput
   recipient: Prisma.UserCreateNestedOneWithoutReviewsReceivedInput
 }
 
 export type ReviewUncheckedCreateInput = {
   id?: string
-  transactionId: string
+  listingId: string
   authorId: string
   recipientId: string
   rating: number
@@ -320,14 +320,14 @@ export type ReviewUpdateInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  transaction?: Prisma.TransactionUpdateOneRequiredWithoutReviewsNestedInput
+  listing?: Prisma.ListingUpdateOneRequiredWithoutReviewsNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutReviewsWrittenNestedInput
   recipient?: Prisma.UserUpdateOneRequiredWithoutReviewsReceivedNestedInput
 }
 
 export type ReviewUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  transactionId?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   recipientId?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
@@ -337,7 +337,7 @@ export type ReviewUncheckedUpdateInput = {
 
 export type ReviewCreateManyInput = {
   id?: string
-  transactionId: string
+  listingId: string
   authorId: string
   recipientId: string
   rating: number
@@ -354,7 +354,7 @@ export type ReviewUpdateManyMutationInput = {
 
 export type ReviewUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  transactionId?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   recipientId?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
@@ -372,14 +372,14 @@ export type ReviewOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type ReviewTransactionIdAuthorIdCompoundUniqueInput = {
-  transactionId: string
+export type ReviewListingIdAuthorIdCompoundUniqueInput = {
+  listingId: string
   authorId: string
 }
 
 export type ReviewCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  transactionId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   recipientId?: Prisma.SortOrder
   rating?: Prisma.SortOrder
@@ -393,7 +393,7 @@ export type ReviewAvgOrderByAggregateInput = {
 
 export type ReviewMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  transactionId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   recipientId?: Prisma.SortOrder
   rating?: Prisma.SortOrder
@@ -403,7 +403,7 @@ export type ReviewMaxOrderByAggregateInput = {
 
 export type ReviewMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  transactionId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   recipientId?: Prisma.SortOrder
   rating?: Prisma.SortOrder
@@ -499,45 +499,45 @@ export type ReviewUncheckedUpdateManyWithoutRecipientNestedInput = {
   deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[]
 }
 
-export type ReviewCreateNestedManyWithoutTransactionInput = {
-  create?: Prisma.XOR<Prisma.ReviewCreateWithoutTransactionInput, Prisma.ReviewUncheckedCreateWithoutTransactionInput> | Prisma.ReviewCreateWithoutTransactionInput[] | Prisma.ReviewUncheckedCreateWithoutTransactionInput[]
-  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutTransactionInput | Prisma.ReviewCreateOrConnectWithoutTransactionInput[]
-  createMany?: Prisma.ReviewCreateManyTransactionInputEnvelope
+export type ReviewCreateNestedManyWithoutListingInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutListingInput, Prisma.ReviewUncheckedCreateWithoutListingInput> | Prisma.ReviewCreateWithoutListingInput[] | Prisma.ReviewUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutListingInput | Prisma.ReviewCreateOrConnectWithoutListingInput[]
+  createMany?: Prisma.ReviewCreateManyListingInputEnvelope
   connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
 }
 
-export type ReviewUncheckedCreateNestedManyWithoutTransactionInput = {
-  create?: Prisma.XOR<Prisma.ReviewCreateWithoutTransactionInput, Prisma.ReviewUncheckedCreateWithoutTransactionInput> | Prisma.ReviewCreateWithoutTransactionInput[] | Prisma.ReviewUncheckedCreateWithoutTransactionInput[]
-  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutTransactionInput | Prisma.ReviewCreateOrConnectWithoutTransactionInput[]
-  createMany?: Prisma.ReviewCreateManyTransactionInputEnvelope
+export type ReviewUncheckedCreateNestedManyWithoutListingInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutListingInput, Prisma.ReviewUncheckedCreateWithoutListingInput> | Prisma.ReviewCreateWithoutListingInput[] | Prisma.ReviewUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutListingInput | Prisma.ReviewCreateOrConnectWithoutListingInput[]
+  createMany?: Prisma.ReviewCreateManyListingInputEnvelope
   connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
 }
 
-export type ReviewUpdateManyWithoutTransactionNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewCreateWithoutTransactionInput, Prisma.ReviewUncheckedCreateWithoutTransactionInput> | Prisma.ReviewCreateWithoutTransactionInput[] | Prisma.ReviewUncheckedCreateWithoutTransactionInput[]
-  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutTransactionInput | Prisma.ReviewCreateOrConnectWithoutTransactionInput[]
-  upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutTransactionInput | Prisma.ReviewUpsertWithWhereUniqueWithoutTransactionInput[]
-  createMany?: Prisma.ReviewCreateManyTransactionInputEnvelope
+export type ReviewUpdateManyWithoutListingNestedInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutListingInput, Prisma.ReviewUncheckedCreateWithoutListingInput> | Prisma.ReviewCreateWithoutListingInput[] | Prisma.ReviewUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutListingInput | Prisma.ReviewCreateOrConnectWithoutListingInput[]
+  upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutListingInput | Prisma.ReviewUpsertWithWhereUniqueWithoutListingInput[]
+  createMany?: Prisma.ReviewCreateManyListingInputEnvelope
   set?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
   disconnect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
   delete?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
   connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
-  update?: Prisma.ReviewUpdateWithWhereUniqueWithoutTransactionInput | Prisma.ReviewUpdateWithWhereUniqueWithoutTransactionInput[]
-  updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutTransactionInput | Prisma.ReviewUpdateManyWithWhereWithoutTransactionInput[]
+  update?: Prisma.ReviewUpdateWithWhereUniqueWithoutListingInput | Prisma.ReviewUpdateWithWhereUniqueWithoutListingInput[]
+  updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutListingInput | Prisma.ReviewUpdateManyWithWhereWithoutListingInput[]
   deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[]
 }
 
-export type ReviewUncheckedUpdateManyWithoutTransactionNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewCreateWithoutTransactionInput, Prisma.ReviewUncheckedCreateWithoutTransactionInput> | Prisma.ReviewCreateWithoutTransactionInput[] | Prisma.ReviewUncheckedCreateWithoutTransactionInput[]
-  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutTransactionInput | Prisma.ReviewCreateOrConnectWithoutTransactionInput[]
-  upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutTransactionInput | Prisma.ReviewUpsertWithWhereUniqueWithoutTransactionInput[]
-  createMany?: Prisma.ReviewCreateManyTransactionInputEnvelope
+export type ReviewUncheckedUpdateManyWithoutListingNestedInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutListingInput, Prisma.ReviewUncheckedCreateWithoutListingInput> | Prisma.ReviewCreateWithoutListingInput[] | Prisma.ReviewUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutListingInput | Prisma.ReviewCreateOrConnectWithoutListingInput[]
+  upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutListingInput | Prisma.ReviewUpsertWithWhereUniqueWithoutListingInput[]
+  createMany?: Prisma.ReviewCreateManyListingInputEnvelope
   set?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
   disconnect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
   delete?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
   connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
-  update?: Prisma.ReviewUpdateWithWhereUniqueWithoutTransactionInput | Prisma.ReviewUpdateWithWhereUniqueWithoutTransactionInput[]
-  updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutTransactionInput | Prisma.ReviewUpdateManyWithWhereWithoutTransactionInput[]
+  update?: Prisma.ReviewUpdateWithWhereUniqueWithoutListingInput | Prisma.ReviewUpdateWithWhereUniqueWithoutListingInput[]
+  updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutListingInput | Prisma.ReviewUpdateManyWithWhereWithoutListingInput[]
   deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[]
 }
 
@@ -546,13 +546,13 @@ export type ReviewCreateWithoutAuthorInput = {
   rating: number
   comment?: string | null
   createdAt?: Date | string
-  transaction: Prisma.TransactionCreateNestedOneWithoutReviewsInput
+  listing: Prisma.ListingCreateNestedOneWithoutReviewsInput
   recipient: Prisma.UserCreateNestedOneWithoutReviewsReceivedInput
 }
 
 export type ReviewUncheckedCreateWithoutAuthorInput = {
   id?: string
-  transactionId: string
+  listingId: string
   recipientId: string
   rating: number
   comment?: string | null
@@ -574,13 +574,13 @@ export type ReviewCreateWithoutRecipientInput = {
   rating: number
   comment?: string | null
   createdAt?: Date | string
-  transaction: Prisma.TransactionCreateNestedOneWithoutReviewsInput
+  listing: Prisma.ListingCreateNestedOneWithoutReviewsInput
   author: Prisma.UserCreateNestedOneWithoutReviewsWrittenInput
 }
 
 export type ReviewUncheckedCreateWithoutRecipientInput = {
   id?: string
-  transactionId: string
+  listingId: string
   authorId: string
   rating: number
   comment?: string | null
@@ -618,7 +618,7 @@ export type ReviewScalarWhereInput = {
   OR?: Prisma.ReviewScalarWhereInput[]
   NOT?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[]
   id?: Prisma.UuidFilter<"Review"> | string
-  transactionId?: Prisma.UuidFilter<"Review"> | string
+  listingId?: Prisma.UuidFilter<"Review"> | string
   authorId?: Prisma.UuidFilter<"Review"> | string
   recipientId?: Prisma.UuidFilter<"Review"> | string
   rating?: Prisma.IntFilter<"Review"> | number
@@ -642,7 +642,7 @@ export type ReviewUpdateManyWithWhereWithoutRecipientInput = {
   data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyWithoutRecipientInput>
 }
 
-export type ReviewCreateWithoutTransactionInput = {
+export type ReviewCreateWithoutListingInput = {
   id?: string
   rating: number
   comment?: string | null
@@ -651,7 +651,7 @@ export type ReviewCreateWithoutTransactionInput = {
   recipient: Prisma.UserCreateNestedOneWithoutReviewsReceivedInput
 }
 
-export type ReviewUncheckedCreateWithoutTransactionInput = {
+export type ReviewUncheckedCreateWithoutListingInput = {
   id?: string
   authorId: string
   recipientId: string
@@ -660,35 +660,35 @@ export type ReviewUncheckedCreateWithoutTransactionInput = {
   createdAt?: Date | string
 }
 
-export type ReviewCreateOrConnectWithoutTransactionInput = {
+export type ReviewCreateOrConnectWithoutListingInput = {
   where: Prisma.ReviewWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReviewCreateWithoutTransactionInput, Prisma.ReviewUncheckedCreateWithoutTransactionInput>
+  create: Prisma.XOR<Prisma.ReviewCreateWithoutListingInput, Prisma.ReviewUncheckedCreateWithoutListingInput>
 }
 
-export type ReviewCreateManyTransactionInputEnvelope = {
-  data: Prisma.ReviewCreateManyTransactionInput | Prisma.ReviewCreateManyTransactionInput[]
+export type ReviewCreateManyListingInputEnvelope = {
+  data: Prisma.ReviewCreateManyListingInput | Prisma.ReviewCreateManyListingInput[]
   skipDuplicates?: boolean
 }
 
-export type ReviewUpsertWithWhereUniqueWithoutTransactionInput = {
+export type ReviewUpsertWithWhereUniqueWithoutListingInput = {
   where: Prisma.ReviewWhereUniqueInput
-  update: Prisma.XOR<Prisma.ReviewUpdateWithoutTransactionInput, Prisma.ReviewUncheckedUpdateWithoutTransactionInput>
-  create: Prisma.XOR<Prisma.ReviewCreateWithoutTransactionInput, Prisma.ReviewUncheckedCreateWithoutTransactionInput>
+  update: Prisma.XOR<Prisma.ReviewUpdateWithoutListingInput, Prisma.ReviewUncheckedUpdateWithoutListingInput>
+  create: Prisma.XOR<Prisma.ReviewCreateWithoutListingInput, Prisma.ReviewUncheckedCreateWithoutListingInput>
 }
 
-export type ReviewUpdateWithWhereUniqueWithoutTransactionInput = {
+export type ReviewUpdateWithWhereUniqueWithoutListingInput = {
   where: Prisma.ReviewWhereUniqueInput
-  data: Prisma.XOR<Prisma.ReviewUpdateWithoutTransactionInput, Prisma.ReviewUncheckedUpdateWithoutTransactionInput>
+  data: Prisma.XOR<Prisma.ReviewUpdateWithoutListingInput, Prisma.ReviewUncheckedUpdateWithoutListingInput>
 }
 
-export type ReviewUpdateManyWithWhereWithoutTransactionInput = {
+export type ReviewUpdateManyWithWhereWithoutListingInput = {
   where: Prisma.ReviewScalarWhereInput
-  data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyWithoutTransactionInput>
+  data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyWithoutListingInput>
 }
 
 export type ReviewCreateManyAuthorInput = {
   id?: string
-  transactionId: string
+  listingId: string
   recipientId: string
   rating: number
   comment?: string | null
@@ -697,7 +697,7 @@ export type ReviewCreateManyAuthorInput = {
 
 export type ReviewCreateManyRecipientInput = {
   id?: string
-  transactionId: string
+  listingId: string
   authorId: string
   rating: number
   comment?: string | null
@@ -709,13 +709,13 @@ export type ReviewUpdateWithoutAuthorInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  transaction?: Prisma.TransactionUpdateOneRequiredWithoutReviewsNestedInput
+  listing?: Prisma.ListingUpdateOneRequiredWithoutReviewsNestedInput
   recipient?: Prisma.UserUpdateOneRequiredWithoutReviewsReceivedNestedInput
 }
 
 export type ReviewUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  transactionId?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.StringFieldUpdateOperationsInput | string
   recipientId?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -724,7 +724,7 @@ export type ReviewUncheckedUpdateWithoutAuthorInput = {
 
 export type ReviewUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  transactionId?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.StringFieldUpdateOperationsInput | string
   recipientId?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -736,13 +736,13 @@ export type ReviewUpdateWithoutRecipientInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  transaction?: Prisma.TransactionUpdateOneRequiredWithoutReviewsNestedInput
+  listing?: Prisma.ListingUpdateOneRequiredWithoutReviewsNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutReviewsWrittenNestedInput
 }
 
 export type ReviewUncheckedUpdateWithoutRecipientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  transactionId?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -751,14 +751,14 @@ export type ReviewUncheckedUpdateWithoutRecipientInput = {
 
 export type ReviewUncheckedUpdateManyWithoutRecipientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  transactionId?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ReviewCreateManyTransactionInput = {
+export type ReviewCreateManyListingInput = {
   id?: string
   authorId: string
   recipientId: string
@@ -767,7 +767,7 @@ export type ReviewCreateManyTransactionInput = {
   createdAt?: Date | string
 }
 
-export type ReviewUpdateWithoutTransactionInput = {
+export type ReviewUpdateWithoutListingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -776,7 +776,7 @@ export type ReviewUpdateWithoutTransactionInput = {
   recipient?: Prisma.UserUpdateOneRequiredWithoutReviewsReceivedNestedInput
 }
 
-export type ReviewUncheckedUpdateWithoutTransactionInput = {
+export type ReviewUncheckedUpdateWithoutListingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   recipientId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -785,7 +785,7 @@ export type ReviewUncheckedUpdateWithoutTransactionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ReviewUncheckedUpdateManyWithoutTransactionInput = {
+export type ReviewUncheckedUpdateManyWithoutListingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   recipientId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -798,46 +798,46 @@ export type ReviewUncheckedUpdateManyWithoutTransactionInput = {
 
 export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  transactionId?: boolean
+  listingId?: boolean
   authorId?: boolean
   recipientId?: boolean
   rating?: boolean
   comment?: boolean
   createdAt?: boolean
-  transaction?: boolean | Prisma.TransactionDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   recipient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
 
 export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  transactionId?: boolean
+  listingId?: boolean
   authorId?: boolean
   recipientId?: boolean
   rating?: boolean
   comment?: boolean
   createdAt?: boolean
-  transaction?: boolean | Prisma.TransactionDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   recipient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
 
 export type ReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  transactionId?: boolean
+  listingId?: boolean
   authorId?: boolean
   recipientId?: boolean
   rating?: boolean
   comment?: boolean
   createdAt?: boolean
-  transaction?: boolean | Prisma.TransactionDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   recipient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
 
 export type ReviewSelectScalar = {
   id?: boolean
-  transactionId?: boolean
+  listingId?: boolean
   authorId?: boolean
   recipientId?: boolean
   rating?: boolean
@@ -845,19 +845,19 @@ export type ReviewSelectScalar = {
   createdAt?: boolean
 }
 
-export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "transactionId" | "authorId" | "recipientId" | "rating" | "comment" | "createdAt", ExtArgs["result"]["review"]>
+export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "listingId" | "authorId" | "recipientId" | "rating" | "comment" | "createdAt", ExtArgs["result"]["review"]>
 export type ReviewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  transaction?: boolean | Prisma.TransactionDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   recipient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type ReviewIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  transaction?: boolean | Prisma.TransactionDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   recipient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type ReviewIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  transaction?: boolean | Prisma.TransactionDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   recipient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -865,13 +865,13 @@ export type ReviewIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $ReviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Review"
   objects: {
-    transaction: Prisma.$TransactionPayload<ExtArgs>
+    listing: Prisma.$ListingPayload<ExtArgs>
     author: Prisma.$UserPayload<ExtArgs>
     recipient: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    transactionId: string
+    listingId: string
     authorId: string
     recipientId: string
     rating: number
@@ -1271,7 +1271,7 @@ readonly fields: ReviewFieldRefs;
  */
 export interface Prisma__ReviewClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  transaction<T extends Prisma.TransactionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TransactionDefaultArgs<ExtArgs>>): Prisma.Prisma__TransactionClient<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  listing<T extends Prisma.ListingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ListingDefaultArgs<ExtArgs>>): Prisma.Prisma__ListingClient<runtime.Types.Result.GetResult<Prisma.$ListingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   author<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   recipient<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1304,7 +1304,7 @@ export interface Prisma__ReviewClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface ReviewFieldRefs {
   readonly id: Prisma.FieldRef<"Review", 'String'>
-  readonly transactionId: Prisma.FieldRef<"Review", 'String'>
+  readonly listingId: Prisma.FieldRef<"Review", 'String'>
   readonly authorId: Prisma.FieldRef<"Review", 'String'>
   readonly recipientId: Prisma.FieldRef<"Review", 'String'>
   readonly rating: Prisma.FieldRef<"Review", 'Int'>

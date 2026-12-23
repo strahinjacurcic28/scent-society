@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { catalogueApi } from '../../api/catalogue.api';
 import type {
   Brand,
@@ -240,7 +241,11 @@ export default function MarketplacePage() {
         <div>
           {fragrances.map((fragrance) => (
             <article key={fragrance.id}>
-              <h2>{fragrance.name}</h2>
+              <h2>
+                <Link to={`/fragrance/${fragrance.id}`}>
+                  {fragrance.name}
+                </Link>
+              </h2>
 
               <p>{fragrance.brand.name}</p>
 

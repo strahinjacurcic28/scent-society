@@ -64,7 +64,6 @@ export const ModelName = {
   Favorite: 'Favorite',
   Conversation: 'Conversation',
   Message: 'Message',
-  Transaction: 'Transaction',
   Review: 'Review',
   Report: 'Report',
   Notification: 'Notification'
@@ -268,27 +267,9 @@ export const MessageScalarFieldEnum = {
 export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
 
 
-export const TransactionScalarFieldEnum = {
-  id: 'id',
-  listingId: 'listingId',
-  decantVariantId: 'decantVariantId',
-  buyerId: 'buyerId',
-  sellerId: 'sellerId',
-  status: 'status',
-  quantity: 'quantity',
-  amountRsd: 'amountRsd',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  completedAt: 'completedAt',
-  cancelledAt: 'cancelledAt'
-} as const
-
-export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
-
-
 export const ReviewScalarFieldEnum = {
   id: 'id',
-  transactionId: 'transactionId',
+  listingId: 'listingId',
   authorId: 'authorId',
   recipientId: 'recipientId',
   rating: 'rating',
