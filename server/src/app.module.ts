@@ -11,18 +11,20 @@ import { CsrfMiddleware } from './csrf/csrf.middleware';
 import { CatalogueModule } from './catalogue/catalogue.module';
 import { ListingsModule } from './listings/listings.module';
 import { FavoritesModule } from './favorites/favorites.module';
+import { ConversationsModule } from './conversations/conversations.module';
 
 @Module({
   imports: [ConfigModule.forRoot({
     isGlobal: true,
   }),
-   PrismaModule,
-   HealthModule,
-   AuthModule,
-   CsrfModule,
-   CatalogueModule,
-   ListingsModule,
-   FavoritesModule
+    PrismaModule,
+    HealthModule,
+    AuthModule,
+    CsrfModule,
+    CatalogueModule,
+    ListingsModule,
+    FavoritesModule,
+    ConversationsModule
   ],
   controllers: [AppController],
   providers: [AppService],
