@@ -10,6 +10,7 @@ import { CsrfModule } from './csrf/csrf.module';
 import { CsrfMiddleware } from './csrf/csrf.middleware';
 import { CatalogueModule } from './catalogue/catalogue.module';
 import { ListingsModule } from './listings/listings.module';
+import { FavoritesModule } from './favorites/favorites.module';
 
 @Module({
   imports: [ConfigModule.forRoot({
@@ -20,7 +21,8 @@ import { ListingsModule } from './listings/listings.module';
    AuthModule,
    CsrfModule,
    CatalogueModule,
-   ListingsModule
+   ListingsModule,
+   FavoritesModule
   ],
   controllers: [AppController],
   providers: [AppService],
