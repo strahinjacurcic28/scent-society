@@ -362,6 +362,8 @@ model Message {
   conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   sender       User         @relation(fields: [senderId], references: [id])
 
+  reports Report[]
+
   @@index([conversationId, createdAt])
   @@index([senderId])
 }
@@ -398,6 +400,7 @@ model Report {
   reporterId     String       @db.Uuid
   listingId      String?      @db.Uuid
   reportedUserId String?      @db.Uuid
+  messageId      String?      @db.Uuid
 
   reason      String
   description String?
@@ -408,9 +411,11 @@ model Report {
   reporter     User     @relation("ReportAuthor", fields: [reporterId], references: [id])
   listing      Listing? @relation(fields: [listingId], references: [id])
   reportedUser User?    @relation("ReportedUser", fields: [reportedUserId], references: [id])
+  message      Message? @relation(fields: [messageId], references: [id], onDelete: SetNull)
 
   @@index([status, createdAt])
   @@index([reporterId])
+  @@index([messageId])
 }
 
 // ==========================================

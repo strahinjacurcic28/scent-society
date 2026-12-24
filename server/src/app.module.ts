@@ -12,6 +12,8 @@ import { CatalogueModule } from './catalogue/catalogue.module';
 import { ListingsModule } from './listings/listings.module';
 import { FavoritesModule } from './favorites/favorites.module';
 import { ConversationsModule } from './conversations/conversations.module';
+import { ReviewsModule } from './reviews/reviews.module';
+import { ReportsModule } from './reports/reports.module';
 
 @Module({
   imports: [ConfigModule.forRoot({
@@ -24,7 +26,9 @@ import { ConversationsModule } from './conversations/conversations.module';
     CatalogueModule,
     ListingsModule,
     FavoritesModule,
-    ConversationsModule
+    ConversationsModule,
+    ReviewsModule,
+    ReportsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

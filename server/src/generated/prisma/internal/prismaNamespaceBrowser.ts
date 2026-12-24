@@ -285,6 +285,7 @@ export const ReportScalarFieldEnum = {
   reporterId: 'reporterId',
   listingId: 'listingId',
   reportedUserId: 'reportedUserId',
+  messageId: 'messageId',
   reason: 'reason',
   description: 'description',
   status: 'status',
